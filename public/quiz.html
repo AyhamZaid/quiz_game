@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 اختبار الملف الشخصي التقني - Orange Jordan</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="sounds.js"></script>
+</head>
+
+<body>
+    <!-- Floating Background Icons -->
+    <div class="floating-icons">
+        <div class="floating-icon">💻</div>
+        <div class="floating-icon">🎮</div>
+        <div class="floating-icon">⚡</div>
+        <div class="floating-icon">🚀</div>
+        <div class="floating-icon">⭐</div>
+    </div>
+
+    <!-- Mute Button -->
+    <button class="mute-toggle" id="mute-btn" onclick="toggleSound()" aria-label="Mute sounds">
+        🔊
+    </button>
+
+    <div class="container">
+        <!-- Game Header -->
+        <div class="game-header">
+            <div class="game-logo">
+                <img src="../.gemini/antigravity/brain/35827e22-1023-4f17-bdff-53efef844a35/quiz_mascot_robot_1764503643940.png"
+                    alt="Robot Mascot" class="mascot" onerror="this.style.display='none'">
+                <h1 class="game-title" id="game-title">🎯 اختبار الملف التقني</h1>
+            </div>
+            <p class="game-subtitle" id="game-subtitle">اكتشف شخصيتك التقنية مع Orange Jordan! 🚀</p>
+        </div>
+
+        <!-- Quiz Card -->
+        <div class="quiz-card">
+            <!-- Quiz Area -->
+            <div id="quiz-area">
+                <!-- Progress Bar -->
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span class="progress-text" id="progress-text">السؤال 1 من 3</span>
+                        <span class="progress-text" id="score-indicator">النقاط: 0</span>
+                    </div>
+                    <div class="progress-bar-wrapper">
+                        <div class="progress-bar" id="progress-bar" style="width: 33%;"></div>
+                    </div>
+                </div>
+
+                <!-- Question Container -->
+                <div class="question-container">
+                    <span class="question-number" id="question-number">السؤال 1</span>
+                    <h2 class="question-text" id="question-text">جاري تحميل السؤال...</h2>
+                </div>
+
+                <!-- Options Area -->
+                <div class="options-area" id="options-area">
+                    <!-- Answer buttons will be dynamically inserted here -->
+                </div>
+            </div>
+
+            <!-- Result Area -->
+            <div id="result-area" class="result-area hidden">
+                <!-- Celebration -->
+                <div class="result-celebration">
+                    <div class="trophy-icon">🏆</div>
+                    <h2 class="result-score">
+                        <span id="score-display">0</span> <span id="points-label">نقطة</span>
+                    </h2>
+                </div>
+
+                <!-- Profile Result -->
+                <div class="badge-container">
+                    <img id="achievement-badge" class="achievement-badge" alt="Achievement Badge">
+                </div>
+
+                <h3 class="result-title" id="profile-title"></h3>
+                <p class="result-description" id="profile-desc"></p>
+
+                <!-- User Info Display -->
+                <div class="user-info-display"
+                    style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                    <p style="margin: 0.5rem 0;"><strong id="display-name-label">الاسم:</strong> <span
+                            id="display-name"></span></p>
+                    <p style="margin: 0.5rem 0;"><strong id="display-email-label">البريد:</strong> <span
+                            id="display-email"></span></p>
+                    <p style="margin: 0.5rem 0;"><strong id="display-phone-label">الهاتف:</strong> <span
+                            id="display-phone"></span></p>
+                </div>
+
+                <!-- Save Button -->
+                <button onclick="saveResult()" class="btn-primary" id="save-btn" style="width: 100%; margin-top: 20px;">
+                    💾 <span id="save-btn-text">حفظ النتيجة</span>
+                </button>
+                <p id="save-msg" class="save-message"></p>
+
+                <!-- Restart Button -->
+                <button onclick="restartQuiz()" class="btn-primary mt-lg" id="restart-btn" style="width: 100%;">
+                    🔄 ابدأ من جديد
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti Container -->
+    <div id="confetti-container" class="confetti-container"></div>
+
+    <!-- Load questions and translations first -->
+    <script src="questions.js"></script>
+    <!-- Then load quiz logic -->
+    <script src="quiz.js"></script>
+</body>
+
+</html>

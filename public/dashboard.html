@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📊 لوحة التحكم - Orange Jordan Quiz</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Dashboard Specific Styles */
+        body {
+            background: linear-gradient(135deg, #FFE5CC 0%, #E8D5FF 100%);
+        }
+
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--space-xl);
+        }
+
+        .dashboard-header {
+            background: var(--orange-gradient);
+            color: var(--white);
+            padding: var(--space-xl);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-xl);
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+        }
+
+        .dashboard-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: var(--space-sm);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .dashboard-header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-lg);
+            margin-bottom: var(--space-xl);
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: var(--space-xl);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid var(--orange-primary);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-card.purple {
+            border-top-color: var(--purple-accent);
+        }
+
+        .stat-card.blue {
+            border-top-color: var(--blue-accent);
+        }
+
+        .stat-card.green {
+            border-top-color: var(--green-success);
+        }
+
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: var(--space-md);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--orange-primary);
+            margin-bottom: var(--space-sm);
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .table-container {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            box-shadow: var(--shadow-lg);
+            overflow-x: auto;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-lg);
+            flex-wrap: wrap;
+            gap: var(--space-md);
+        }
+
+        .table-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .refresh-btn {
+            padding: var(--space-md) var(--space-lg);
+            background: var(--orange-gradient);
+            color: var(--white);
+            border: none;
+            border-radius: var(--radius-md);
+            font-family: var(--font-primary);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+
+        .refresh-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .refresh-btn:active {
+            transform: translateY(0);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: var(--space-md);
+        }
+
+        thead {
+            background: var(--orange-gradient);
+            color: var(--white);
+        }
+
+        th {
+            padding: var(--space-md);
+            text-align: right;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: none;
+        }
+
+        th:first-child {
+            border-radius: var(--radius-md) 0 0 0;
+        }
+
+        th:last-child {
+            border-radius: 0 var(--radius-md) 0 0;
+        }
+
+        td {
+            padding: var(--space-md);
+            text-align: right;
+            border-bottom: 1px solid var(--gray-medium);
+            font-size: 1rem;
+        }
+
+        tbody tr {
+            transition: background-color 0.2s ease;
+        }
+
+        tbody tr:hover {
+            background-color: var(--orange-lighter);
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--gray-light);
+        }
+
+        tbody tr:nth-child(even):hover {
+            background-color: var(--orange-lighter);
+        }
+
+        .profile-badge {
+            display: inline-block;
+            padding: var(--space-xs) var(--space-md);
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .badge-beginner {
+            background: #FFE5CC;
+            color: #CC6100;
+        }
+
+        .badge-interested {
+            background: #E8D5FF;
+            color: #9B59B6;
+        }
+
+        .badge-expert {
+            background: #D4E8FF;
+            color: #3498DB;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: var(--space-2xl);
+            color: var(--text-secondary);
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: var(--space-md);
+            opacity: 0.5;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .table-container {
+                padding: var(--space-md);
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            th,
+            td {
+                padding: var(--space-sm);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Dashboard Header -->
+        <div class="dashboard-header">
+            <h1>📊 لوحة التحكم - نتائج الاختبار</h1>
+            <p>Orange Jordan - إدارة نتائج الاختبار التقني</p>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-value" id="total-users">0</div>
+                <div class="stat-label">إجمالي المشاركين</div>
+            </div>
+
+            <div class="stat-card purple">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-value" id="avg-score">0</div>
+                <div class="stat-label">متوسط النقاط</div>
+            </div>
+
+            <div class="stat-card blue">
+                <div class="stat-icon">🏆</div>
+                <div class="stat-value" id="expert-count">0</div>
+                <div class="stat-label">عدد الخبراء</div>
+            </div>
+
+            <div class="stat-card green">
+                <div class="stat-icon">🌱</div>
+                <div class="stat-value" id="beginner-count">0</div>
+                <div class="stat-label">عدد المبتدئين</div>
+            </div>
+        </div>
+
+        <!-- Results Table -->
+        <div class="table-container">
+            <div class="table-header">
+                <h2 class="table-title">📋 جميع النتائج</h2>
+                <button onclick="fetchData()" class="refresh-btn">
+                    <span>🔄</span>
+                    <span>تحديث البيانات</span>
+                </button>
+            </div>
+
+            <table id="results-table">
+                <thead>
+                    <tr>
+                        <th>الاسم</th>
+                        <th>النقاط</th>
+                        <th>الملف الشخصي</th>
+                        <th>التاريخ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Data will be inserted here -->
+                </tbody>
+            </table>
+
+            <div id="empty-state" class="empty-state hidden">
+                <div class="empty-state-icon">📭</div>
+                <h3>لا توجد نتائج بعد</h3>
+                <p>سيتم عرض النتائج هنا عندما يكمل المستخدمون الاختبار</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function fetchData() {
+            fetch('/api/results')
+                .then(res => res.json())
+                .then(data => {
+                    const tbody = document.querySelector('#results-table tbody');
+                    tbody.innerHTML = '';
+
+                    if (data.length === 0) {
+                        document.getElementById('empty-state').classList.remove('hidden');
+                        document.querySelector('#results-table').style.display = 'none';
+                    } else {
+                        document.getElementById('empty-state').classList.add('hidden');
+                        document.querySelector('#results-table').style.display = 'table';
+
+                        // Calculate statistics
+                        let totalScore = 0;
+                        let expertCount = 0;
+                        let beginnerCount = 0;
+
+                        data.forEach(row => {
+                            // Add to table
+                            const tr = document.createElement('tr');
+
+                            // Determine badge class
+                            let badgeClass = 'badge-interested';
+                            if (row.profile.includes('مبتدئ') || row.profile.includes('Beginner')) {
+                                badgeClass = 'badge-beginner';
+                                beginnerCount++;
+                            } else if (row.profile.includes('خبير') || row.profile.includes('Expert')) {
+                                badgeClass = 'badge-expert';
+                                expertCount++;
+                            }
+
+                            // Format date
+                            const date = new Date(row.date);
+                            const formattedDate = date.toLocaleDateString('ar-EG', {
+                                year: 'numeric',
+                                month: 'long',
+                                day: 'numeric',
+                                hour: '2-digit',
+                                minute: '2-digit'
+                            });
+
+                            tr.innerHTML = `
+                                <td><strong>${row.name}</strong></td>
+                                <td><strong style="color: var(--orange-primary);">${row.score}</strong></td>
+                                <td><span class="profile-badge ${badgeClass}">${row.profile}</span></td>
+                                <td>${formattedDate}</td>
+                            `;
+                            tbody.appendChild(tr);
+
+                            totalScore += row.score;
+                        });
+
+                        // Update statistics
+                        document.getElementById('total-users').innerText = data.length;
+                        document.getElementById('avg-score').innerText = (totalScore / data.length).toFixed(1);
+                        document.getElementById('expert-count').innerText = expertCount;
+                        document.getElementById('beginner-count').innerText = beginnerCount;
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching data:', error);
+                    document.getElementById('empty-state').classList.remove('hidden');
+                    document.querySelector('#results-table').style.display = 'none';
+                });
+        }
+
+        // Load data on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchData();
+        });
+    </script>
+</body>
+
+</html>

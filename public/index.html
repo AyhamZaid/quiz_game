@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 Orange Jordan Tech Quiz</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="sounds.js"></script>
+</head>
+
+<body>
+    <!-- Floating Background Icons -->
+    <div class="floating-icons">
+        <div class="floating-icon">💻</div>
+        <div class="floating-icon">🎮</div>
+        <div class="floating-icon">⚡</div>
+        <div class="floating-icon">🚀</div>
+        <div class="floating-icon">⭐</div>
+    </div>
+
+    <!-- Mute Button -->
+    <button class="mute-toggle" id="mute-btn" onclick="toggleSound()" aria-label="Mute sounds">
+        🔊
+    </button>
+
+    <div class="container"
+        style="min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 2rem;">
+        <!-- Logo Section -->
+        <div style="text-align: center; margin-bottom: 2rem; animation: scaleIn 0.8s ease-out;">
+            <img src="../.gemini/antigravity/brain/35827e22-1023-4f17-bdff-53efef844a35/quiz_mascot_robot_1764503643940.png"
+                alt="Robot Mascot"
+                style="width: 150px; height: 150px; margin-bottom: 1rem; animation: bounce 2s infinite;"
+                onerror="this.style.display='none'">
+            <h1 id="home-title"
+                style="font-size: 3rem; font-weight: 700; background: linear-gradient(135deg, #FF7900 0%, #FF9E40 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.5rem;">
+                🎯 اختبار Orange Jordan التقني
+            </h1>
+            <p id="home-subtitle" style="font-size: 1.5rem; color: #9B59B6; font-weight: 600;">
+                اكتشف شخصيتك التقنية!
+            </p>
+        </div>
+
+        <!-- Language Selection -->
+        <div class="quiz-card" style="max-width: 500px; width: 100%; margin-bottom: 2rem;">
+            <h2 style="font-size: 1.3rem; color: #2C3E50; margin-bottom: 1rem; font-weight: 700; text-align: center;">
+                🌍 اختر لغتك / Choose Your Language
+            </h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <button class="lang-btn selected" id="btn-arabic" onclick="selectLanguage('ar')">
+                    <span style="font-size: 2.5rem;">🇸🇦</span>
+                    <span>العربية</span>
+                </button>
+                <button class="lang-btn" id="btn-english" onclick="selectLanguage('en')">
+                    <span style="font-size: 2.5rem;">🇬🇧</span>
+                    <span>English</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Registration Form -->
+        <div class="quiz-card" id="registration-section" style="max-width: 500px; width: 100%;">
+            <h2 class="registration-title" id="registration-title">📝 معلوماتك الشخصية</h2>
+            <p class="registration-subtitle" id="registration-subtitle">الرجاء إدخال معلوماتك قبل بدء الاختبار</p>
+
+            <form id="registration-form" onsubmit="return false;">
+                <div class="form-group">
+                    <label for="user-name" id="label-name">الاسم الكامل *</label>
+                    <input type="text" id="user-name" class="form-input" placeholder="أدخل اسمك الكامل" required>
+                    <span class="error-message" id="error-name"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="user-email" id="label-email">البريد الإلكتروني *</label>
+                    <input type="email" id="user-email" class="form-input" placeholder="example@email.com" required>
+                    <span class="error-message" id="error-email"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="user-phone" id="label-phone">رقم الهاتف *</label>
+                    <input type="tel" id="user-phone" class="form-input" placeholder="07XXXXXXXX" required>
+                    <span class="error-message" id="error-phone"></span>
+                </div>
+
+                <button type="button" onclick="validateAndStartQuiz()" class="btn-primary" id="btn-start-quiz"
+                    style="width: 100%; margin-top: 1rem;">
+                    🎮 ابدأ الاختبار
+                </button>
+            </form>
+        </div>
+
+        <!-- Show Results Button -->
+        <button onclick="showResults()" class="btn-primary"
+            style="max-width: 500px; width: 100%; margin-top: 1rem; background: white; color: #FF7900; border: 3px solid #FF7900;">
+            <span style="font-size: 1.5rem;">📊</span>
+            <span id="btn-results-text">عرض النتائج</span>
+        </button>
+    </div>
+
+    <script src="home.js"></script>
+</body>
+
+</html>

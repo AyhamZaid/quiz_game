@@ -1,0 +1,1138 @@
+/* ========================================
+   ORANGE JORDAN QUIZ GAME - CHILD-FRIENDLY DESIGN
+   ======================================== */
+
+/* ========================================
+   FONTS
+   ======================================== */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap');
+
+/* ========================================
+   CSS VARIABLES - ORANGE JORDAN PALETTE
+   ======================================== */
+:root {
+    /* Orange Jordan Brand Colors */
+    --orange-primary: #FF7900;
+    --orange-light: #FFA347;
+    --orange-lighter: #FFD4A3;
+    --orange-dark: #CC6100;
+    --orange-gradient: linear-gradient(135deg, #FF7900 0%, #FFA347 100%);
+
+    /* Complementary Colors */
+    --purple-accent: #9B59B6;
+    --purple-light: #C39BD3;
+    --blue-accent: #3498DB;
+    --green-success: #2ECC71;
+    --yellow-star: #F1C40F;
+
+    /* Neutral Colors */
+    --white: #FFFFFF;
+    --gray-light: #F8F9FA;
+    --gray-medium: #E9ECEF;
+    --gray-dark: #6C757D;
+    --text-primary: #2C3E50;
+    --text-secondary: #7F8C8D;
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(255, 121, 0, 0.1);
+    --shadow-md: 0 4px 16px rgba(255, 121, 0, 0.15);
+    --shadow-lg: 0 8px 32px rgba(255, 121, 0, 0.2);
+    --shadow-xl: 0 12px 48px rgba(255, 121, 0, 0.25);
+
+    /* Border Radius */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-xl: 32px;
+    --radius-full: 9999px;
+
+    /* Spacing */
+    --space-xs: 8px;
+    --space-sm: 12px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 48px;
+
+    /* Typography */
+    --font-primary: 'Fredoka', 'Nunito', 'Segoe UI', sans-serif;
+    --font-secondary: 'Nunito', 'Segoe UI', sans-serif;
+}
+
+/* ========================================
+   GLOBAL RESET & BASE STYLES
+   ======================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-primary);
+    background: linear-gradient(135deg, #FFE5CC 0%, #E8D5FF 50%, #D4E8FF 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: var(--text-primary);
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Animated Background Pattern */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(circle at 20% 30%, rgba(255, 121, 0, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(155, 89, 182, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(52, 152, 219, 0.03) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Floating Tech Icons Animation */
+.floating-icons {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.floating-icon {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.1;
+    animation: float 20s infinite ease-in-out;
+}
+
+.floating-icon:nth-child(1) {
+    left: 10%;
+    top: 20%;
+    animation-delay: 0s;
+}
+
+.floating-icon:nth-child(2) {
+    left: 80%;
+    top: 40%;
+    animation-delay: 2s;
+}
+
+.floating-icon:nth-child(3) {
+    left: 30%;
+    top: 60%;
+    animation-delay: 4s;
+}
+
+.floating-icon:nth-child(4) {
+    left: 70%;
+    top: 80%;
+    animation-delay: 6s;
+}
+
+.floating-icon:nth-child(5) {
+    left: 50%;
+    top: 30%;
+    animation-delay: 8s;
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    25% {
+        transform: translateY(-20px) rotate(5deg);
+    }
+
+    50% {
+        transform: translateY(-40px) rotate(-5deg);
+    }
+
+    75% {
+        transform: translateY(-20px) rotate(5deg);
+    }
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes wiggle {
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(-5deg);
+    }
+
+    75% {
+        transform: rotate(5deg);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes confetti {
+    0% {
+        transform: translateY(-100vh) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+@keyframes sparkle {
+
+    0%,
+    100% {
+        opacity: 0;
+        transform: scale(0);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ========================================
+   CONTAINER & LAYOUT
+   ======================================== */
+.container {
+    position: relative;
+    z-index: 10;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: var(--space-lg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ========================================
+   HEADER & LOGO
+   ======================================== */
+.game-header {
+    text-align: center;
+    margin-bottom: var(--space-2xl);
+    animation: slideInUp 0.6s ease-out;
+}
+
+.game-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-md);
+    margin-bottom: var(--space-md);
+}
+
+.mascot {
+    width: 80px;
+    height: 80px;
+    animation: bounce 2s infinite;
+}
+
+.game-title {
+    font-family: var(--font-primary);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--orange-primary);
+    text-shadow: 2px 2px 4px rgba(255, 121, 0, 0.2);
+    margin: 0;
+}
+
+.game-subtitle {
+    font-family: var(--font-secondary);
+    font-size: 1.2rem;
+    color: var(--purple-accent);
+    font-weight: 600;
+    margin-top: var(--space-xs);
+}
+
+/* ========================================
+   QUIZ CARD
+   ======================================== */
+.quiz-card {
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    padding: var(--space-2xl);
+    box-shadow: var(--shadow-xl);
+    width: 100%;
+    max-width: 600px;
+    position: relative;
+    overflow: hidden;
+    animation: scaleIn 0.5s ease-out;
+}
+
+.quiz-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: var(--orange-gradient);
+}
+
+/* ========================================
+   PROGRESS BAR
+   ======================================== */
+.progress-container {
+    margin-bottom: var(--space-xl);
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-sm);
+}
+
+.progress-text {
+    font-family: var(--font-secondary);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.progress-bar-wrapper {
+    width: 100%;
+    height: 12px;
+    background: var(--gray-medium);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-bar {
+    height: 100%;
+    background: var(--orange-gradient);
+    border-radius: var(--radius-full);
+    transition: width 0.5s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* ========================================
+   QUESTION AREA
+   ======================================== */
+.question-container {
+    margin-bottom: var(--space-xl);
+    animation: slideInRight 0.5s ease-out;
+}
+
+.question-number {
+    display: inline-block;
+    background: var(--orange-gradient);
+    color: var(--white);
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-full);
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: var(--space-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.question-text {
+    font-family: var(--font-primary);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* ========================================
+   ANSWER BUTTONS
+   ======================================== */
+.options-area {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.answer-btn {
+    width: 100%;
+    padding: var(--space-lg);
+    background: var(--white);
+    border: 3px solid var(--gray-medium);
+    border-radius: var(--radius-lg);
+    font-family: var(--font-secondary);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: right;
+    position: relative;
+    overflow: hidden;
+}
+
+.answer-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: var(--orange-lighter);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.answer-btn:hover {
+    border-color: var(--orange-primary);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.answer-btn:hover::before {
+    width: 300%;
+    height: 300%;
+}
+
+.answer-btn:active {
+    transform: translateY(-2px) scale(0.98);
+}
+
+.answer-btn span {
+    position: relative;
+    z-index: 1;
+}
+
+/* Answer Button Colors */
+.answer-btn:nth-child(1) {
+    border-color: #FF6B6B;
+}
+
+.answer-btn:nth-child(1):hover {
+    border-color: #FF6B6B;
+    background: linear-gradient(135deg, #FF6B6B 0%, #FFB6B6 100%);
+    color: var(--white);
+}
+
+.answer-btn:nth-child(2) {
+    border-color: #4ECDC4;
+}
+
+.answer-btn:nth-child(2):hover {
+    border-color: #4ECDC4;
+    background: linear-gradient(135deg, #4ECDC4 0%, #A8E6E2 100%);
+    color: var(--white);
+}
+
+.answer-btn:nth-child(3) {
+    border-color: var(--orange-primary);
+}
+
+.answer-btn:nth-child(3):hover {
+    border-color: var(--orange-primary);
+    background: var(--orange-gradient);
+    color: var(--white);
+}
+
+/* ========================================
+   RESULTS SCREEN
+   ======================================== */
+.result-area {
+    text-align: center;
+    animation: fadeIn 0.8s ease-out;
+}
+
+.result-celebration {
+    margin-bottom: var(--space-xl);
+}
+
+.trophy-icon {
+    font-size: 5rem;
+    animation: bounce 1s infinite;
+    margin-bottom: var(--space-md);
+}
+
+.result-score {
+    font-size: 3rem;
+    font-weight: 700;
+    background: var(--orange-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: var(--space-sm);
+}
+
+.result-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--purple-accent);
+    margin-bottom: var(--space-md);
+}
+
+.result-description {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: var(--space-xl);
+}
+
+.badge-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: var(--space-xl);
+}
+
+.achievement-badge {
+    width: 150px;
+    height: 150px;
+    animation: scaleIn 0.8s ease-out;
+}
+
+/* ========================================
+   SAVE FORM
+   ======================================== */
+.save-form {
+    background: var(--gray-light);
+    padding: var(--space-xl);
+    border-radius: var(--radius-lg);
+    margin-top: var(--space-xl);
+}
+
+.save-form h3 {
+    font-size: 1.3rem;
+    color: var(--text-primary);
+    margin-bottom: var(--space-md);
+}
+
+.input-group {
+    display: flex;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+}
+
+.text-input {
+    flex: 1;
+    padding: var(--space-md);
+    border: 2px solid var(--gray-medium);
+    border-radius: var(--radius-md);
+    font-family: var(--font-secondary);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.text-input:focus {
+    outline: none;
+    border-color: var(--orange-primary);
+    box-shadow: 0 0 0 3px rgba(255, 121, 0, 0.1);
+}
+
+.btn-primary {
+    padding: var(--space-md) var(--space-xl);
+    background: var(--orange-gradient);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: var(--font-primary);
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-md);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.save-message {
+    color: var(--green-success);
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: var(--orange-primary);
+    animation: confetti 3s linear forwards;
+}
+
+.confetti:nth-child(2n) {
+    background: var(--purple-accent);
+}
+
+.confetti:nth-child(3n) {
+    background: var(--blue-accent);
+}
+
+.confetti:nth-child(4n) {
+    background: var(--yellow-star);
+}
+
+/* ========================================
+   MUTE BUTTON
+   ======================================== */
+.mute-toggle {
+    position: fixed;
+    top: var(--space-lg);
+    right: var(--space-lg);
+    z-index: 1000;
+    width: 60px;
+    height: 60px;
+    border-radius: var(--radius-full);
+    background: var(--white);
+    border: 3px solid var(--orange-primary);
+    font-size: 1.8rem;
+    cursor: pointer;
+    box-shadow: var(--shadow-lg);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mute-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: var(--shadow-xl);
+    background: var(--orange-gradient);
+}
+
+.mute-toggle:active {
+    transform: scale(0.95);
+}
+
+@media (max-width: 768px) {
+    .mute-toggle {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+        top: var(--space-md);
+        right: var(--space-md);
+    }
+}
+
+/* ========================================
+   UTILITY CLASSES
+   ======================================== */
+.hidden {
+    display: none !important;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.mt-sm {
+    margin-top: var(--space-sm);
+}
+
+.mt-md {
+    margin-top: var(--space-md);
+}
+
+.mt-lg {
+    margin-top: var(--space-lg);
+}
+
+.mt-xl {
+    margin-top: var(--space-xl);
+}
+
+.mb-sm {
+    margin-bottom: var(--space-sm);
+}
+
+.mb-md {
+    margin-bottom: var(--space-md);
+}
+
+.mb-lg {
+    margin-bottom: var(--space-lg);
+}
+
+.mb-xl {
+    margin-bottom: var(--space-xl);
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+@media (max-width: 768px) {
+    .game-title {
+        font-size: 2rem;
+    }
+
+    .game-subtitle {
+        font-size: 1rem;
+    }
+
+    .mascot {
+        width: 60px;
+        height: 60px;
+    }
+
+    .quiz-card {
+        padding: var(--space-lg);
+    }
+
+    .question-text {
+        font-size: 1.2rem;
+    }
+
+    .answer-btn {
+        padding: var(--space-md);
+        font-size: 1rem;
+    }
+
+    .result-score {
+        font-size: 2.5rem;
+    }
+
+    .result-title {
+        font-size: 1.5rem;
+    }
+
+    .achievement-badge {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: var(--space-md);
+    }
+
+    .game-title {
+        font-size: 1.5rem;
+    }
+
+    .quiz-card {
+        padding: var(--space-md);
+    }
+
+    .question-text {
+        font-size: 1.1rem;
+    }
+
+    .input-group {
+        flex-direction: column;
+    }
+}
+
+/* ========================================
+   RTL SUPPORT
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.save-message {
+    color: var(--green-success);
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: var(--orange-primary);
+    animation: confetti 3s linear forwards;
+}
+
+.confetti:nth-child(2n) {
+    background: var(--purple-accent);
+}
+
+.confetti:nth-child(3n) {
+    background: var(--blue-accent);
+}
+
+.confetti:nth-child(4n) {
+    background: var(--yellow-star);
+}
+
+/* ========================================
+   MUTE BUTTON
+   ======================================== */
+.mute-toggle {
+    position: fixed;
+    top: var(--space-lg);
+    right: var(--space-lg);
+    z-index: 1000;
+    width: 60px;
+    height: 60px;
+    border-radius: var(--radius-full);
+    background: var(--white);
+    border: 3px solid var(--orange-primary);
+    font-size: 1.8rem;
+    cursor: pointer;
+    box-shadow: var(--shadow-lg);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mute-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: var(--shadow-xl);
+    background: var(--orange-gradient);
+}
+
+.mute-toggle:active {
+    transform: scale(0.95);
+}
+
+@media (max-width: 768px) {
+    .mute-toggle {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+        top: var(--space-md);
+        right: var(--space-md);
+    }
+}
+
+/* ========================================
+   UTILITY CLASSES
+   ======================================== */
+.hidden {
+    display: none !important;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.mt-sm {
+    margin-top: var(--space-sm);
+}
+
+.mt-md {
+    margin-top: var(--space-md);
+}
+
+.mt-lg {
+    margin-top: var(--space-lg);
+}
+
+.mt-xl {
+    margin-top: var(--space-xl);
+}
+
+.mb-sm {
+    margin-bottom: var(--space-sm);
+}
+
+.mb-md {
+    margin-bottom: var(--space-md);
+}
+
+.mb-lg {
+    margin-bottom: var(--space-lg);
+}
+
+.mb-xl {
+    margin-bottom: var(--space-xl);
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+@media (max-width: 768px) {
+    .game-title {
+        font-size: 2rem;
+    }
+
+    .game-subtitle {
+        font-size: 1rem;
+    }
+
+    .mascot {
+        width: 60px;
+        height: 60px;
+    }
+
+    .quiz-card {
+        padding: var(--space-lg);
+    }
+
+    .question-text {
+        font-size: 1.2rem;
+    }
+
+    .answer-btn {
+        padding: var(--space-md);
+        font-size: 1rem;
+    }
+
+    .result-score {
+        font-size: 2.5rem;
+    }
+
+    .result-title {
+        font-size: 1.5rem;
+    }
+
+    .achievement-badge {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: var(--space-md);
+    }
+
+    .game-title {
+        font-size: 1.5rem;
+    }
+
+    .quiz-card {
+        padding: var(--space-md);
+    }
+
+    .question-text {
+        font-size: 1.1rem;
+    }
+
+    .input-group {
+        flex-direction: column;
+    }
+}
+
+/* ========================================
+   RTL SUPPORT
+   ======================================== */
+[dir="rtl"] .answer-btn {
+    text-align: right;
+}
+
+[dir="rtl"] .progress-info {
+    direction: rtl;
+}
+
+/* ========================================
+   REGISTRATION FORM & HOME PAGE
+   ======================================== */
+.registration-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--orange-primary);
+    margin-bottom: var(--space-sm);
+    text-align: center;
+}
+
+.registration-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-xl);
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: var(--space-lg);
+    text-align: left;
+}
+
+[dir="rtl"] .form-group {
+    text-align: right;
+}
+
+.form-group label {
+    display: block;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--space-sm);
+}
+
+.form-input {
+    width: 100%;
+    padding: var(--space-md);
+    border: 2px solid var(--gray-medium);
+    border-radius: var(--radius-md);
+    font-family: var(--font-secondary);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: var(--white);
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--orange-primary);
+    box-shadow: 0 0 0 3px rgba(255, 121, 0, 0.1);
+}
+
+.form-input.error {
+    border-color: #e74c3c;
+}
+
+.form-input.success {
+    border-color: var(--green-success);
+}
+
+.error-message {
+    display: block;
+    color: #e74c3c;
+    font-size: 0.9rem;
+    margin-top: var(--space-xs);
+    min-height: 20px;
+}
+
+.lang-btn {
+    padding: var(--space-lg);
+    border: 3px solid var(--gray-medium);
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.lang-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.lang-btn.selected {
+    border-color: var(--orange-primary);
+    background: var(--orange-gradient);
+    color: var(--white);
+}
